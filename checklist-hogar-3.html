@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Nuevo Hogar ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F0E8DC;
+    --terracotta: #C4693A;
+    --terracotta-light: #E8905F;
+    --sage: #7A9E87;
+    --charcoal: #2C2C2C;
+    --mid: #6B6460;
+    --light: #B0A89E;
+    --white: #FFFFFF;
+    --shadow: rgba(44,44,44,0.08);
+    --red: #D94F4F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(196,105,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(122,158,135,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .container { max-width: 700px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 46px);
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+  }
+  h1 em { font-style: italic; color: var(--terracotta); }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--mid);
+    font-weight: 300;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Budget summary card */
+  .budget-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.5s ease both;
+    animation-delay: 0.05s;
+  }
+  .budget-stat { flex: 1; min-width: 120px; text-align: center; }
+  .budget-stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 6px;
+  }
+  .budget-stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .budget-stat-value.highlight { color: var(--terracotta); }
+  .budget-stat-value.green { color: var(--sage); }
+  .budget-divider { width: 1px; background: var(--warm); align-self: stretch; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--mid);
+    flex-wrap: wrap;
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: var(--warm);
+    border-radius: 100px;
+    height: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--terracotta-light));
+    border-radius: 100px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 12px; color: var(--mid);
+    text-align: right; margin-bottom: 28px;
+  }
+  .progress-label strong { color: var(--terracotta); }
+
+  /* Sections */
+  .section {
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 2px 16px var(--shadow);
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: var(--cream); }
+  .section-header.open { border-bottom-color: var(--warm); }
+
+  .section-left { display: flex; align-items: center; gap: 13px; }
+
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--charcoal);
+  }
+  .section-count { font-size: 11px; color: var(--light); margin-top: 2px; }
+  .section-budget { font-size: 11px; color: var(--sage); margin-top: 1px; }
+
+  .section-arrow {
+    font-size: 12px; color: var(--light);
+    transition: transform 0.3s; flex-shrink: 0;
+  }
+  .section-header.open .section-arrow { transform: rotate(180deg); }
+
+  .section-body { display: none; padding: 4px 22px 16px; }
+  .section-body.open { display: block; }
+
+  /* Items */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--warm);
+    transition: opacity 0.2s;
+  }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-check-area {
+    display: flex; align-items: center;
+    gap: 10px; flex: 1; cursor: pointer; min-width: 0;
+  }
+  .item-check-area:hover { opacity: 0.75; }
+
+  .checkbox {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--light);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; background: var(--white);
+  }
+  .item.checked .checkbox { background: var(--sage); border-color: var(--sage); }
+
+  .checkbox-tick {
+    color: white; font-size: 11px;
+    opacity: 0; transform: scale(0.5); transition: all 0.2s;
+  }
+  .item.checked .checkbox-tick { opacity: 1; transform: scale(1); }
+
+  .item-text {
+    font-size: 14px; color: var(--charcoal);
+    font-weight: 400; transition: all 0.2s; line-height: 1.4;
+    flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .item.checked .item-text { color: var(--light); text-decoration: line-through; }
+
+  .item-right {
+    display: flex; align-items: center;
+    gap: 8px; flex-shrink: 0;
+  }
+
+  .priority {
+    font-size: 10px; letter-spacing: 1px;
+    text-transform: uppercase; font-weight: 500;
+    padding: 3px 7px; border-radius: 100px; white-space: nowrap;
+  }
+  .priority.essential { background: rgba(196,105,58,0.1); color: var(--terracotta); }
+  .priority.nice { background: rgba(122,158,135,0.1); color: var(--sage); }
+  .priority.custom { background: rgba(107,100,96,0.1); color: var(--mid); }
+
+  /* Price input */
+  .price-wrap {
+    display: flex; align-items: center;
+    background: var(--cream);
+    border: 1.5px solid var(--warm);
+    border-radius: 8px; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .price-wrap:focus-within { border-color: var(--terracotta); }
+
+  .price-symbol {
+    font-size: 12px; color: var(--light);
+    padding: 0 6px 0 8px; font-weight: 500; user-select: none;
+  }
+
+  .price-input {
+    border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--charcoal);
+    width: 68px; padding: 5px 8px 5px 0; outline: none;
+  }
+  .price-input::placeholder { color: var(--light); font-size: 12px; }
+
+  /* Delete button */
+  .delete-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--light); font-size: 17px;
+    padding: 2px 4px; transition: color 0.2s; line-height: 1;
+  }
+  .delete-btn:hover { color: var(--red); }
+
+  /* Add item row */
+  .add-item-row {
+    margin-top: 12px;
+    display: flex; gap: 8px; align-items: center;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--warm);
+    flex-wrap: wrap;
+  }
+
+  .add-input {
+    flex: 1; min-width: 120px;
+    border: 1.5px solid var(--warm); border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--charcoal); background: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+  .add-input:focus { border-color: var(--terracotta); }
+  .add-input::placeholder { color: var(--light); }
+
+  .add-price-wrap {
+    display: flex; align-items: center;
+    background: var(--cream);
+    border: 1.5px solid var(--warm);
+    border-radius: 8px; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .add-price-wrap:focus-within { border-color: var(--terracotta); }
+
+  .add-price-input {
+    border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--charcoal); width: 72px;
+    padding: 8px 8px 8px 0; outline: none;
+  }
+  .add-price-input::placeholder { color: var(--light); font-size: 12px; }
+
+  .add-btn {
+    background: var(--terracotta); color: white;
+    border: none; border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: background 0.2s;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .add-btn:hover { background: var(--terracotta-light); }
+
+  /* Footer */
+  .footer {
+    text-align: center; margin-top: 40px;
+    display: flex; gap: 12px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .reset-btn {
+    background: transparent;
+    border: 1.5px solid var(--light);
+    color: var(--mid);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 10px 22px; border-radius: 100px;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.06s; }
+  .section:nth-child(2) { animation-delay: 0.10s; }
+  .section:nth-child(3) { animation-delay: 0.14s; }
+  .section:nth-child(4) { animation-delay: 0.18s; }
+  .section:nth-child(5) { animation-delay: 0.22s; }
+  .section:nth-child(6) { animation-delay: 0.26s; }
+  .section:nth-child(7) { animation-delay: 0.30s; }
+  .section:nth-child(8) { animation-delay: 0.34s; }
+
+  @media (max-width: 480px) {
+    .priority { display: none; }
+    .price-input { width: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">✦ Para dos ✦</div>
+    <h1>Nuestro nuevo<br><em>hogar desde cero</em></h1>
+    <p class="subtitle">Introducid el precio estimado de cada artículo y añadid lo que necesitéis. Todo se guarda automáticamente.</p>
+  </header>
+
+  <!-- Budget card -->
+  <div class="budget-card">
+    <div class="budget-stat">
+      <div class="budget-stat-label">Presupuesto total</div>
+      <div class="budget-stat-value highlight" id="totalBudget">0 €</div>
+    </div>
+    <div class="budget-divider"></div>
+    <div class="budget-stat">
+      <div class="budget-stat-label">Ya comprado</div>
+      <div class="budget-stat-value green" id="paidBudget">0 €</div>
+    </div>
+    <div class="budget-divider"></div>
+    <div class="budget-stat">
+      <div class="budget-stat-label">Pendiente</div>
+      <div class="budget-stat-value" id="pendingBudget">0 €</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="legend-dot" style="background:var(--terracotta)"></span>Esencial</span>
+    <span><span class="legend-dot" style="background:var(--sage)"></span>Recomendado</span>
+    <span><span class="legend-dot" style="background:var(--mid)"></span>Personalizado</span>
+  </div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label">Completado: <strong id="progressText">0 / 0</strong></div>
+
+  <div id="sections"></div>
+
+  <div class="footer">
+    <button class="reset-btn" onclick="resetAll()">↺ Reiniciar todo</button>
+    <button class="reset-btn" onclick="resetPrices()">€ Borrar precios</button>
+  </div>
+
+</div>
+
+<script>
+const DEFAULT_DATA = [
+  {
+    icon: "🛋️", color: "#FEF3E8", title: "Salón",
+    items: [
+      { text: "Sofá", p: "essential" },
+      { text: "Mesa de centro", p: "essential" },
+      { text: "Mueble TV / Rack", p: "essential" },
+      { text: "Televisor", p: "essential" },
+      { text: "Estantería o librería", p: "nice" },
+      { text: "Lámpara de pie o techo", p: "essential" },
+      { text: "Alfombra", p: "nice" },
+      { text: "Cortinas o persianas", p: "essential" },
+      { text: "Mesitas auxiliares", p: "nice" },
+    ]
+  },
+  {
+    icon: "🛏️", color: "#F0EEF8", title: "Dormitorio",
+    items: [
+      { text: "Cama (estructura + somier)", p: "essential" },
+      { text: "Colchón", p: "essential" },
+      { text: "Almohadas (×2)", p: "essential" },
+      { text: "Edredón o nórdico", p: "essential" },
+      { text: "Sábanas (mín. 2 juegos)", p: "essential" },
+      { text: "Funda nórdica", p: "essential" },
+      { text: "Armario o vestidor", p: "essential" },
+      { text: "Mesillas de noche (×2)", p: "nice" },
+      { text: "Lámparas de mesilla (×2)", p: "nice" },
+      { text: "Espejo de cuerpo entero", p: "nice" },
+      { text: "Cortinas opacas o estores", p: "essential" },
+    ]
+  },
+  {
+    icon: "🍽️", color: "#EEFAF0", title: "Cocina",
+    items: [
+      { text: "Nevera", p: "essential" },
+      { text: "Lavadora", p: "essential" },
+      { text: "Microondas", p: "essential" },
+      { text: "Sartenes (2–3 tamaños)", p: "essential" },
+      { text: "Ollas (grande y mediana)", p: "essential" },
+      { text: "Juego de cuchillos", p: "essential" },
+      { text: "Tabla de cortar", p: "essential" },
+      { text: "Vajilla completa (×4–6)", p: "essential" },
+      { text: "Vasos y copas", p: "essential" },
+      { text: "Cubertería", p: "essential" },
+      { text: "Tazas y platos de desayuno", p: "essential" },
+      { text: "Abrebotellas / sacacorchos", p: "essential" },
+      { text: "Escurreplatos", p: "essential" },
+      { text: "Recipientes herméticos", p: "nice" },
+      { text: "Cafetera", p: "nice" },
+      { text: "Tostadora", p: "nice" },
+      { text: "Cubo de basura", p: "essential" },
+      { text: "Mesa y sillas de cocina o comedor", p: "essential" },
+    ]
+  },
+  {
+    icon: "🚿", color: "#EBF5FB", title: "Baño",
+    items: [
+      { text: "Toallas (baño y mano, ×2 c/u)", p: "essential" },
+      { text: "Alfombrilla de baño", p: "essential" },
+      { text: "Cortina o mampara de ducha", p: "essential" },
+      { text: "Espejo", p: "essential" },
+      { text: "Mueble o estante de almacenaje", p: "nice" },
+      { text: "Dispensador de jabón", p: "nice" },
+      { text: "Escoba de WC y porta-escobilla", p: "essential" },
+      { text: "Papelera", p: "essential" },
+    ]
+  },
+  {
+    icon: "🏠", color: "#FFF8E8", title: "Zonas comunes y almacenaje",
+    items: [
+      { text: "Felpudo de entrada", p: "nice" },
+      { text: "Perchero o colgadores de pared", p: "essential" },
+      { text: "Mueble recibidor / zapatero", p: "nice" },
+      { text: "Plancha y tabla de planchar", p: "essential" },
+      { text: "Tendedero", p: "essential" },
+    ]
+  },
+  {
+    icon: "🧹", color: "#F4F4F4", title: "Limpieza y mantenimiento",
+    items: [
+      { text: "Aspiradora o mopa eléctrica", p: "essential" },
+      { text: "Fregona y cubo", p: "essential" },
+      { text: "Escoba y recogedor", p: "essential" },
+      { text: "Productos de limpieza básicos", p: "essential" },
+      { text: "Bayetas y esponjas", p: "essential" },
+      { text: "Caja de herramientas básica", p: "nice" },
+      { text: "Destornilladores, martillo, nivel", p: "nice" },
+      { text: "Taladro", p: "nice" },
+    ]
+  },
+  {
+    icon: "💡", color: "#FFFBEB", title: "Iluminación y electricidad",
+    items: [
+      { text: "Bombillas para toda la casa", p: "essential" },
+      { text: "Regletas y alargadores", p: "essential" },
+      { text: "Linternas o velas de emergencia", p: "nice" },
+      { text: "Adaptadores de enchufes", p: "nice" },
+    ]
+  },
+  {
+    icon: "📦", color: "#F9F0FF", title: "Extras recomendados",
+    items: [
+      { text: "Botiquín de primeros auxilios", p: "essential" },
+      { text: "Extintor pequeño", p: "essential" },
+      { text: "Router WiFi propio", p: "nice" },
+      { text: "Impresora", p: "nice" },
+      { text: "Decoración y plantas", p: "nice" },
+      { text: "Cuadros o láminas", p: "nice" },
+    ]
+  },
+];
+
+let state = { checked: {}, prices: {}, customItems: {} };
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('hogar_v2');
+    if (saved) state = JSON.parse(saved);
+    if (!state.customItems) state.customItems = {};
+    if (!state.prices) state.prices = {};
+    if (!state.checked) state.checked = {};
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('hogar_v2', JSON.stringify(state)); } catch(e) {}
+}
+
+function fmt(n) {
+  return n.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+}
+
+function updateBudget() {
+  let total = 0, paid = 0;
+  document.querySelectorAll('.price-input').forEach(input => {
+    const val = parseFloat(input.value) || 0;
+    const id = input.dataset.id;
+    total += val;
+    if (document.querySelector(`.item[data-id="${id}"]`)?.classList.contains('checked')) {
+      paid += val;
+    }
+  });
+  const pending = total - paid;
+  document.getElementById('totalBudget').textContent = fmt(total);
+  document.getElementById('paidBudget').textContent = fmt(paid);
+  document.getElementById('pendingBudget').textContent = fmt(pending);
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  document.querySelectorAll('.item').forEach(el => {
+    total++;
+    if (el.classList.contains('checked')) done++;
+  });
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  document.getElementById('progressFill').style.width = total ? (done / total * 100) + '%' : '0%';
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const items = sec.querySelectorAll('.item');
+    const checked = sec.querySelectorAll('.item.checked').length;
+    const countEl = sec.querySelector('.section-count');
+    if (countEl) countEl.textContent = `${checked} / ${items.length} completados`;
+    let secTotal = 0;
+    sec.querySelectorAll('.price-input').forEach(inp => secTotal += parseFloat(inp.value) || 0);
+    const budgetEl = sec.querySelector('.section-budget');
+    if (budgetEl) budgetEl.textContent = secTotal > 0 ? fmt(secTotal) : '';
+  });
+
+  updateBudget();
+}
+
+function toggleItem(itemEl, id) {
+  itemEl.classList.toggle('checked');
+  state.checked[id] = itemEl.classList.contains('checked');
+  saveState();
+  updateProgress();
+}
+
+function onPriceChange(input, id) {
+  const val = parseFloat(input.value) || 0;
+  if (val > 0) state.prices[id] = val;
+  else delete state.prices[id];
+  saveState();
+  updateProgress();
+}
+
+function toggleSection(header) {
+  header.classList.toggle('open');
+  header.nextElementSibling.classList.toggle('open');
+}
+
+function makeItemEl(id, text, p, si) {
+  const row = document.createElement('div');
+  row.className = 'item' + (state.checked[id] ? ' checked' : '');
+  row.dataset.id = id;
+
+  const checkArea = document.createElement('div');
+  checkArea.className = 'item-check-area';
+  checkArea.innerHTML = `
+    <div class="checkbox"><span class="checkbox-tick">✓</span></div>
+    <span class="item-text" title="${text}">${text}</span>
+  `;
+  checkArea.onclick = () => toggleItem(row, id);
+
+  const right = document.createElement('div');
+  right.className = 'item-right';
+
+  const pLabel = document.createElement('span');
+  pLabel.className = 'priority ' + p;
+  pLabel.textContent = p === 'essential' ? 'Esencial' : p === 'nice' ? 'Recomendado' : 'Propio';
+
+  const priceWrap = document.createElement('div');
+  priceWrap.className = 'price-wrap';
+  priceWrap.innerHTML = `<span class="price-symbol">€</span>`;
+  const priceInput = document.createElement('input');
+  priceInput.type = 'number';
+  priceInput.className = 'price-input';
+  priceInput.placeholder = '0';
+  priceInput.min = '0';
+  priceInput.dataset.id = id;
+  if (state.prices[id]) priceInput.value = state.prices[id];
+  priceInput.oninput = () => onPriceChange(priceInput, id);
+  priceInput.onclick = (e) => e.stopPropagation();
+  priceWrap.appendChild(priceInput);
+
+  right.appendChild(pLabel);
+  right.appendChild(priceWrap);
+
+  if (p === 'custom') {
+    const delBtn = document.createElement('button');
+    delBtn.className = 'delete-btn';
+    delBtn.title = 'Eliminar';
+    delBtn.textContent = '×';
+    delBtn.onclick = (e) => {
+      e.stopPropagation();
+      deleteCustomItem(si, id, row);
+    };
+    right.appendChild(delBtn);
+  }
+
+  row.appendChild(checkArea);
+  row.appendChild(right);
+  return row;
+}
+
+function deleteCustomItem(si, id, rowEl) {
+  if (!state.customItems[si]) return;
+  state.customItems[si] = state.customItems[si].filter(it => it.id !== id);
+  delete state.checked[id];
+  delete state.prices[id];
+  rowEl.remove();
+  saveState();
+  updateProgress();
+}
+
+function addCustomItem(si, body, nameInput, priceInput) {
+  const text = nameInput.value.trim();
+  if (!text) { nameInput.focus(); return; }
+  const id = `custom-${si}-${Date.now()}`;
+  const price = parseFloat(priceInput.value) || 0;
+  if (!state.customItems[si]) state.customItems[si] = [];
+  state.customItems[si].push({ id, text, p: 'custom' });
+  if (price > 0) state.prices[id] = price;
+  saveState();
+  const addRow = body.querySelector('.add-item-row');
+  const itemEl = makeItemEl(id, text, 'custom', si);
+  body.insertBefore(itemEl, addRow);
+  nameInput.value = '';
+  priceInput.value = '';
+  nameInput.focus();
+  updateProgress();
+}
+
+function resetAll() {
+  if (!confirm('¿Seguro que quieres reiniciar todo el progreso y artículos añadidos?')) return;
+  state = { checked: {}, prices: {}, customItems: {} };
+  saveState();
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.price-input').forEach(inp => inp.value = '');
+  document.querySelectorAll('.item[data-id^="custom-"]').forEach(el => el.remove());
+  updateProgress();
+}
+
+function resetPrices() {
+  if (!confirm('¿Borrar todos los precios introducidos?')) return;
+  state.prices = {};
+  saveState();
+  document.querySelectorAll('.price-input').forEach(inp => inp.value = '');
+  updateProgress();
+}
+
+function render() {
+  loadState();
+  const container = document.getElementById('sections');
+
+  DEFAULT_DATA.forEach((section, si) => {
+    const div = document.createElement('div');
+    div.className = 'section';
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `
+      <div class="section-left">
+        <div class="section-icon" style="background:${section.color}">${section.icon}</div>
+        <div>
+          <div class="section-title">${section.title}</div>
+          <div class="section-count">0 / ? completados</div>
+          <div class="section-budget"></div>
+        </div>
+      </div>
+      <span class="section-arrow">▼</span>
+    `;
+    header.onclick = () => toggleSection(header);
+
+    const body = document.createElement('div');
+    body.className = 'section-body';
+
+    section.items.forEach((item, ii) => {
+      body.appendChild(makeItemEl(`${si}-${ii}`, item.text, item.p, si));
+    });
+
+    (state.customItems[si] || []).forEach(cItem => {
+      body.appendChild(makeItemEl(cItem.id, cItem.text, 'custom', si));
+    });
+
+    // Add item row
+    const addRow = document.createElement('div');
+    addRow.className = 'add-item-row';
+
+    const nameInp = document.createElement('input');
+    nameInp.type = 'text';
+    nameInp.className = 'add-input';
+    nameInp.placeholder = 'Añadir artículo…';
+    nameInp.maxLength = 60;
+
+    const addPriceWrap = document.createElement('div');
+    addPriceWrap.className = 'add-price-wrap';
+    addPriceWrap.innerHTML = `<span class="price-symbol">€</span>`;
+    const priceInp = document.createElement('input');
+    priceInp.type = 'number';
+    priceInp.className = 'add-price-input';
+    priceInp.placeholder = '0';
+    priceInp.min = '0';
+    addPriceWrap.appendChild(priceInp);
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-btn';
+    addBtn.textContent = '+ Añadir';
+    addBtn.onclick = () => addCustomItem(si, body, nameInp, priceInp);
+    nameInp.onkeydown = (e) => { if (e.key === 'Enter') addCustomItem(si, body, nameInp, priceInp); };
+
+    addRow.appendChild(nameInp);
+    addRow.appendChild(addPriceWrap);
+    addRow.appendChild(addBtn);
+    body.appendChild(addRow);
+
+    div.appendChild(header);
+    div.appendChild(body);
+    container.appendChild(div);
+  });
+
+  const firstHeader = container.querySelector('.section-header');
+  if (firstHeader) toggleSection(firstHeader);
+
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
